@@ -1,5 +1,5 @@
 import { initDiscordEvents } from "#package";
-import { Client, IntentsBitField, GatewayIntentBits, Events } from "discord.js";
+import { Client, IntentsBitField, GatewayIntentBits } from "discord.js";
 
 const client = new Client({
     intents: Object.values(IntentsBitField.Flags).map(f => f) as GatewayIntentBits[],

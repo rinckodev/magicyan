@@ -1,7 +1,7 @@
 import { isDefined } from "@magicyan/core";
 import { type AnyComponentBuilder, ActionRowBuilder, ButtonBuilder } from "discord.js";
 
-type NullableValues = | null | undefined | boolean;
+export type NullableValues = | null | undefined | boolean;
 
 /**
  * Creates an {@link ActionRowBuilder} containing one or more UI components.

@@ -1,6 +1,6 @@
 import { createEmbedFiles } from "#package";
 import { EmbedBuilder } from "discord.js";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "bun:test";
 
 describe("createEmbedFiles", () => {
     it("should create attachments for all image properties in the embed", () => {

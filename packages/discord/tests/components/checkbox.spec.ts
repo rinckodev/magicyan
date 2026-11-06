@@ -1,6 +1,6 @@
 import { createCheckbox, createCheckboxGroup } from "#package";
 import { CheckboxBuilder, CheckboxGroupBuilder } from "discord.js";
-import { describe, it, expect } from "vitest";
+import { describe, it, expect } from "bun:test";
 
 describe("createCheckbox", () => {
     it("should create checkbox using object config", () => {

@@ -1,6 +1,6 @@
 import { AuditLogEvent, Client, Guild, GuildAuditLogsEntry, Role, GuildMember } from "discord.js";
-import { vi, describe, it, expect, beforeEach } from "vitest";
-import { extendedRoleCreate } from "../src/events/roles/extendedRoleCreate";
+import { vi, describe, it, expect, beforeEach } from "bun:test";
+import { extendedRoleCreate } from "../src/events/roles/extendedRoleCreate.js";
 
 describe("extendedRoleCreate", () => {
     let mockClient: Client;

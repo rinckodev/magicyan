@@ -1,8 +1,8 @@
-import type { FetchResult } from "@magicyan/config";
-import { SkinRenderTypeCrop, skinRenderTypeCrops } from "./crops";
-import { SkinRenderLightingOptions, SkinRenderModelOptions, SkinRenderCameraOptions } from "./options";
-import { SkinRenderType } from "./types";
-import { RouteBases } from "../index";
+import { type SkinRenderTypeCrop, skinRenderTypeCrops } from "./crops.js";
+import type { SkinRenderLightingOptions, SkinRenderModelOptions, SkinRenderCameraOptions } from "./options.js";
+import type { SkinRenderType } from "./types.js";
+import { RouteBases } from "../index.js";
+import type { FetchResult } from "../utils.js";
 
 export type SkinRenderOptions = {
     camera?: Partial<SkinRenderCameraOptions>;

@@ -1,6 +1,6 @@
 import { AuditLogEvent, Client, Guild, GuildAuditLogsEntry, GuildMember, NonThreadGuildBasedChannel } from "discord.js";
-import { beforeEach, describe, expect, it, vi } from "vitest";
-import { extendedChannelDelete } from "../src/events/channels/extendedChannelDelete";
+import { beforeEach, describe, expect, it, vi } from "bun:test";
+import { extendedChannelDelete } from "../src/events/channels/extendedChannelDelete.js";
 
 describe("extendedChannelDelete", () => {
     let mockClient: Client;

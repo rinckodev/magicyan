@@ -1,4 +1,4 @@
-import { ActionRowBuilder, ButtonBuilder, ButtonInteraction, ButtonStyle, ColorResolvable, ComponentType, EmbedBuilder, InteractionButtonComponentData, Message, MessageComponentInteraction, SelectMenuComponentOptionData, StringSelectMenuBuilder, StringSelectMenuInteraction } from "discord.js";
+import { ActionRowBuilder, ButtonBuilder, ButtonInteraction, ButtonStyle, type ColorResolvable, ComponentType, EmbedBuilder, type InteractionButtonComponentData, Message, MessageComponentInteraction, type SelectMenuComponentOptionData, StringSelectMenuBuilder, StringSelectMenuInteraction } from "discord.js";
 
 type MultimenuMenuButtons = Record<"next" | "home" | "previous" | "close" | "view", InteractionButtonComponentData>;
 

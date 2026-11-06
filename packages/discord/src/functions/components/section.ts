@@ -1,6 +1,6 @@
-import { ButtonBuilder, ButtonComponentData, SectionBuilder, ThumbnailBuilder } from "discord.js";
-import { createTextDisplay } from "./text";
-import { createThumbnail, ThumbnailData } from "./thumbnail";
+import { ButtonBuilder, type ButtonComponentData, SectionBuilder, ThumbnailBuilder } from "discord.js";
+import { createTextDisplay } from "./text.js";
+import { createThumbnail, type ThumbnailData } from "./thumbnail.js";
 
 export type SectionThumbnailAccessory = ThumbnailBuilder | ThumbnailData;
 export type SectionButtonAccessory = ButtonBuilder | Partial<ButtonComponentData>;

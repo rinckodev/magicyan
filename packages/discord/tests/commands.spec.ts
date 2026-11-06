@@ -1,5 +1,5 @@
 import { commandMention } from "#package";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "bun:test";
 
 describe("commandMention", () => {
     const command = { id: "123", name: "ping" };

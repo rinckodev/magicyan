@@ -1,8 +1,8 @@
-import type { FetchResult } from "@magicyan/config";
-import { RouteBases } from "../index";
-import { MinecraftProfile } from "./profile";
-import { decodeBase64Json } from "../helpers/utils";
-import { notOkResult } from "../helpers/result";
+import { RouteBases } from "../index.js";
+import type { MinecraftProfile } from "./profile.js";
+import { decodeBase64Json } from "../helpers/utils.js";
+import { notOkResult } from "../helpers/result.js";
+import type { FetchResult } from "../utils.js";
 
 interface SessionProperty {
     timestamp: number,

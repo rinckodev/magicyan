@@ -1,5 +1,5 @@
 import { ChannelSelectMenuBuilder, MentionableSelectMenuBuilder, RoleSelectMenuBuilder, StringSelectMenuBuilder, UserSelectMenuBuilder } from "discord.js";
-import { hasConstructor } from "../utils";
+import { hasConstructor } from "../utils.js";
 
 export type AnySelectMenuBuilder =
     | StringSelectMenuBuilder

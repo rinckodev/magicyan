@@ -1,17 +1,17 @@
 import { type Client } from "discord.js";
-import { extendedChannelDelete, type ExtendedChannelDeleteEvent } from "./events/channels/extendedChannelDelete";
-import { guildMemberConnect, type GuildMemberConnectEvent } from "./events/members/guildMemberConnect";
-import { guildMemberDisconnect, type GuildMemberDisconnectEvent } from "./events/members/guildMemberDisconnect";
-import { guildMemberMoved, type GuildMemberMovedEvent } from "./events/members/guildMemberMoved";
-import { guildMemberTimeoutAdd, type GuildMemberTimeoutAddEvent } from "./events/members/guildMemberTimeoutAdd";
-import { guildMemberTimeoutRemove, type GuildMemberTimeoutRemoveEvent } from "./events/members/guildMemberTimeoutRemove";
-import { webhookMessageCreate, type WebhookMessageCreate } from "./events/messages/webhookMessageCreate";
-import { extendedRoleCreate, type ExtendedRoleCreateEvent } from "./events/roles/extendedRoleCreate";
-import { extendedRoleDelete, type ExtendedRoleDeleteEvent } from "./events/roles/extendedRoleDelete";
-import { extendedRoleUpdate, type ExtendedRoleUpdateEvent } from "./events/roles/extendedRoleUpdate";
-import { userBanAdd, type UserBanAddEvent } from "./events/users/userBanAdd";
-import { userBanRemove, type UserBanRemoveEvent } from "./events/users/userBanRemove";
-import { userKick, type UserKickEvent } from "./events/users/userKick";
+import { extendedChannelDelete, type ExtendedChannelDeleteEvent } from "./events/channels/extendedChannelDelete.js";
+import { guildMemberConnect, type GuildMemberConnectEvent } from "./events/members/guildMemberConnect.js";
+import { guildMemberDisconnect, type GuildMemberDisconnectEvent } from "./events/members/guildMemberDisconnect.js";
+import { guildMemberMoved, type GuildMemberMovedEvent } from "./events/members/guildMemberMoved.js";
+import { guildMemberTimeoutAdd, type GuildMemberTimeoutAddEvent } from "./events/members/guildMemberTimeoutAdd.js";
+import { guildMemberTimeoutRemove, type GuildMemberTimeoutRemoveEvent } from "./events/members/guildMemberTimeoutRemove.js";
+import { webhookMessageCreate, type WebhookMessageCreate } from "./events/messages/webhookMessageCreate.js";
+import { extendedRoleCreate, type ExtendedRoleCreateEvent } from "./events/roles/extendedRoleCreate.js";
+import { extendedRoleDelete, type ExtendedRoleDeleteEvent } from "./events/roles/extendedRoleDelete.js";
+import { extendedRoleUpdate, type ExtendedRoleUpdateEvent } from "./events/roles/extendedRoleUpdate.js";
+import { userBanAdd, type UserBanAddEvent } from "./events/users/userBanAdd.js";
+import { userBanRemove, type UserBanRemoveEvent } from "./events/users/userBanRemove.js";
+import { userKick, type UserKickEvent } from "./events/users/userKick.js";
 
 export function initDiscordEvents(client: Client){
     client.on("guildAuditLogEntryCreate", function(...args){
@@ -45,7 +45,7 @@ export function initDiscordEvents(client: Client){
         webhookMessageCreate(message);
     });
 }
-interface MagicyanDiscordEvents {
+export interface MagicyanDiscordEvents {
     extendedRoleCreate: ExtendedRoleCreateEvent;
     extendedRoleDelete: ExtendedRoleDeleteEvent; 
     extendedRoleUpdate: ExtendedRoleUpdateEvent;

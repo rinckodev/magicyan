@@ -1,6 +1,6 @@
 import { ButtonBuilder, StringSelectMenuBuilder } from "discord.js";
 import { createRow } from "#package";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "bun:test";
 
 describe("createRow", () => {
     it("should create a row with a button", () => {

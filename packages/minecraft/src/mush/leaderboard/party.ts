@@ -1,4 +1,4 @@
-import { MushLeaderboardItem } from "./base";
+import type { MushLeaderboardItem } from "./base.js";
 
 export interface MushPartyLeaderboardItem extends MushLeaderboardItem {
     game: "party",

@@ -1,7 +1,6 @@
 import { chars, EmbedPlusBuilder } from "#package";
-import { EmbedPlusFields } from "src/functions/embeds/fields";
-import { describe, beforeEach, it, expect } from "vitest";
-
+import { describe, beforeEach, it, expect } from "bun:test";
+import { EmbedPlusFields } from "../src/functions/embeds/fields.js";
 
 describe("EmbedPlusFields", () => {
     let embed: EmbedPlusBuilder;

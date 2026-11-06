@@ -1,6 +1,6 @@
 import { Client, Guild, GuildAuditLogsEntry, Role, GuildMember } from "discord.js";
-import { vi, Mock, describe, it, expect, beforeEach } from "vitest";
-import { extendedRoleUpdate } from "../src/events/roles/extendedRoleUpdate";
+import { vi, Mock, describe, it, expect, beforeEach } from "bun:test";
+import { extendedRoleUpdate } from "../src/events/roles/extendedRoleUpdate.js";
 
 describe("extendedRoleUpdate", () => {
     let mockClient: Client;
@@ -38,7 +38,7 @@ describe("extendedRoleUpdate", () => {
     });
 
     it("should not emit an event if no audit log entry matches the new role ID", async () => {
-        (mockGuild.fetchAuditLogs as Mock).mockResolvedValue({
+        (mockGuild.fetchAuditLogs as Mock<any>).mockResolvedValue({
             entries: [],
         });
 
@@ -50,7 +50,7 @@ describe("extendedRoleUpdate", () => {
     });
 
     it("should not emit an event if the audit log entry lacks an executor ID", async () => {
-        (mockGuild.fetchAuditLogs as Mock).mockResolvedValue({
+        (mockGuild.fetchAuditLogs as Mock<any>).mockResolvedValue({
             entries: [
                 { targetId: mockNewRole.id, executorId: null } as GuildAuditLogsEntry,
             ],
@@ -64,7 +64,7 @@ describe("extendedRoleUpdate", () => {
     });
 
     it("should not emit an event if the executor is not found in the member cache", async () => {
-        (mockGuild.fetchAuditLogs as Mock).mockResolvedValue({
+        (mockGuild.fetchAuditLogs as Mock<any>).mockResolvedValue({
             entries: [
                 { targetId: mockNewRole.id, executorId: "unknown-id" } as GuildAuditLogsEntry,
             ],
@@ -78,7 +78,7 @@ describe("extendedRoleUpdate", () => {
     });
 
     it("should emit 'extendedRoleUpdate' with correct parameters", async () => {
-        (mockGuild.fetchAuditLogs as Mock).mockResolvedValue({
+        (mockGuild.fetchAuditLogs as Mock<any>).mockResolvedValue({
             entries: [
                 { targetId: mockNewRole.id, executorId: mockMember.id } as GuildAuditLogsEntry,
             ],
@@ -92,7 +92,7 @@ describe("extendedRoleUpdate", () => {
     });
 
     it("should handle errors gracefully", async () => {
-        (mockGuild.fetchAuditLogs as Mock).mockRejectedValue(new Error("Audit log fetch failed"));
+        (mockGuild.fetchAuditLogs as Mock<any>).mockRejectedValue(new Error("Audit log fetch failed"));
 
         const emitSpy = vi.spyOn(mockClient, "emit");
 

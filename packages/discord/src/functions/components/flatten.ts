@@ -1,7 +1,7 @@
 import {
     ComponentType
 } from "discord.js";
-import { MessageComponentWithId, MessageComponentSource, resolveComponentsSource } from "./utils";
+import { type MessageComponentWithId, type MessageComponentSource, resolveComponentsSource } from "./utils.js";
 
 /**
  * Recursively traverses a message component tree and returns a flat array

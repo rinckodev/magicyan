@@ -1,8 +1,7 @@
-import { CanBeString } from "../@types/strings";
-import { Nullable } from "../@types/utils";
-import { isDefined } from "./validation";
+import type { CanBeString, Nullable } from "../utils.js";
+import { isDefined } from "./validation.js";
 
-type BuilderText = Nullable<CanBeString> | BuilderText[];
+export type BuilderText = Nullable<CanBeString> | BuilderText[];
 
 export function joinBuilder(separator: string, ...text: BuilderText[]) {
     // @ts-ignore

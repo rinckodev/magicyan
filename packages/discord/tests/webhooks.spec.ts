@@ -1,14 +1,14 @@
-import { describe, it, expect, vi, beforeEach } from "vitest";
+import { describe, it, expect, vi, beforeEach } from "bun:test";
 import { WebhookClient } from "discord.js";
 import { createWebhookClient } from "#package";
 
-vi.mock("discord.js", async (importOriginal) => {
-    const mod = await importOriginal() as any;
-    return {
-        ...mod,
-        WebhookClient: vi.fn(),
-    };
-});
+// vi.mock("discord.js", async (importOriginal) => {
+//     const mod = await importOriginal() as any;
+//     return {
+//         ...mod,
+//         WebhookClient: vi.fn(),
+//     };
+// });
 
 describe("createWebhookClient", () => {
     beforeEach(() => {

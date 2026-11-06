@@ -1,4 +1,4 @@
-import { createSeparator } from "../functions/components/separator";
+import { createSeparator } from "../functions/components/separator.js";
 
 /**
  * Predefined separator spacing variants for quick use.

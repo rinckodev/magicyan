@@ -1,5 +1,5 @@
 import { TextInputBuilder } from "discord.js";
-import { hasConstructor } from "../utils";
+import { hasConstructor } from "../utils.js";
 
 /**
  * Checks whether the given value is a {@link TextInputBuilder}.

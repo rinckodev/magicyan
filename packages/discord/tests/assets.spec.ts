@@ -1,6 +1,6 @@
 import { createEmbedAsset } from "#package";
 import { AttachmentBuilder } from "discord.js";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "bun:test";
 
 describe("createEmbedAsset", () => {
 

@@ -1,4 +1,4 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect } from "bun:test";
 import { createTextDisplay } from "#package";
 import { TextDisplayBuilder } from "discord.js";
 

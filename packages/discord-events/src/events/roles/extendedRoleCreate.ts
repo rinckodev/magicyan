@@ -1,4 +1,4 @@
-import { type GuildMember, AuditLogEvent, ClientEvents, Role} from "discord.js";
+import { type GuildMember, AuditLogEvent, type ClientEvents, Role } from "discord.js";
 
 export type ExtendedRoleCreateEvent = [role: Role, executor: GuildMember]
 

@@ -1,4 +1,3 @@
-
 export const RouteBases = {
     mojang: "https://api.mojang.com",
     mcservices: "https://api.minecraftservices.com",

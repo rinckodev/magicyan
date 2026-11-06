@@ -1,8 +1,8 @@
-import { customizeMultimenuMenuButtons, customizeMultimenuMenuOptions, type CustomizeMultimenuMenuButtons, type MultiMenuViewType } from "./menus/multimenu";
-import { customizePaginationMenu, type CustomizePaginationMenuButtons } from "./menus/pagination";
-import { customizeConfirmPrompt, type CustomizeConfirmPromptButtons } from "./prompts/confirm";
+import { customizeMultimenuMenuButtons, customizeMultimenuMenuOptions, type CustomizeMultimenuMenuButtons, type MultiMenuViewType } from "./menus/multimenu.js";
+import { customizePaginationMenu, type CustomizePaginationMenuButtons } from "./menus/pagination.js";
+import { customizeConfirmPrompt, type CustomizeConfirmPromptButtons } from "./prompts/confirm.js";
 
-interface DiscordUIDefaults {
+export interface DiscordUIDefaults {
     prompts?: {
         confirm?: {
             buttons?: CustomizeConfirmPromptButtons

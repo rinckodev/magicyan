@@ -1,4 +1,4 @@
-import { RouteBases } from "../index";
+import { RouteBases } from "../index.js";
 
 export interface ServerDebugInfo {
     ping: boolean;

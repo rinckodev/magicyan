@@ -1,6 +1,6 @@
-import { ComponentInLabelData, isJSONEncodable, LabelBuilder, LabelBuilderData } from "discord.js";
+import { type ComponentInLabelData, isJSONEncodable, LabelBuilder, type LabelBuilderData } from "discord.js";
 
-interface CreateLabelData extends Omit<LabelBuilderData, "type" | "component"> {
+export interface CreateLabelData extends Omit<LabelBuilderData, "type" | "component"> {
     component?: LabelBuilderData["component"] | ComponentInLabelData
 }
 

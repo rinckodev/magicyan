@@ -1,9 +1,11 @@
 {
-    "extends": "@magicyan/config/base.json",
+    "extends": "@magicyan/config/tsconfig",
     "compilerOptions": {
-        "baseUrl": ".",
+        "rootDir": "./src",
+        "outDir": "./build",
         "paths": {
             "#package": ["./src/index.ts"]
         },
-    }
+    },
+    "include": ["src"]
 }

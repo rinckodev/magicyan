@@ -1,4 +1,4 @@
-import { TopLevelComponent, MessageActionRowComponent, ThumbnailComponent, MediaGalleryComponent } from "discord.js";
+import { type TopLevelComponent, type MessageActionRowComponent, ThumbnailComponent, MediaGalleryComponent } from "discord.js";
 
 export type MessageComponentWithId =
     | TopLevelComponent

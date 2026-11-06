@@ -1,4 +1,4 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect } from "bun:test";
 import { createThumbArea } from "#package";
 import { SectionBuilder, TextDisplayBuilder } from "discord.js";
 import { ThumbnailBuilder } from "discord.js";

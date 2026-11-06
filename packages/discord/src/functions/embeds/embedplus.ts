@@ -1,9 +1,9 @@
 import { brBuilder } from "@magicyan/core";
-import { type APIEmbed, type ColorResolvable, type Embed, type EmbedData, AttachmentBuilder, AttachmentData, EmbedBuilder } from "discord.js";
-import { chars } from "../../constants/chars";
-import { type EmbedPlusAssetData, createEmbedAsset } from "./assets";
-import { type EmbedPlusFieldData, EmbedPlusFields } from "./fields";
-import { type EmbedPlusFooterData, createEmbedFooter } from "./footer";
+import { type APIEmbed, type ColorResolvable, type Embed, type EmbedData, AttachmentBuilder, type AttachmentData, EmbedBuilder } from "discord.js";
+import { chars } from "../../constants/chars.js";
+import { type EmbedPlusAssetData, createEmbedAsset } from "./assets.js";
+import { type EmbedPlusFieldData, EmbedPlusFields } from "./fields.js";
+import { type EmbedPlusFooterData, createEmbedFooter } from "./footer.js";
 
 type EmbedPlusBuilderReturn<B> = 
     undefined extends B ? EmbedPlusBuilder :
@@ -91,20 +91,20 @@ export class EmbedPlusBuilder extends EmbedBuilder {
         Object.assign(this.data, updated.data);
         return this;
     }
-    public has(property: keyof EmbedPlusData){
+    has(property: keyof EmbedPlusData){
         return Boolean(this.data[property]);
     }
-    public toArray(): EmbedPlusBuilder[]{
+    toArray(): EmbedPlusBuilder[]{
         return Array.from([this]);
     }
-    public toString(space = 2){
+    override toString(space = 2){
         return JSON.stringify(this, null, space);
     }
-    public toAttachment(data: AttachmentData = { name: "embed.json" }, space = 2){
+    toAttachment(data: AttachmentData = { name: "embed.json" }, space = 2){
         const buffer = Buffer.from(this.toString(space), "utf-8");
         return new AttachmentBuilder(buffer, data);
     }
-    public override setColor(color: ColorResolvable | null): this {
+    override setColor(color: ColorResolvable | null): this {
         if (color === null){
             super.setColor("#2B2D31");
         } else if (typeof color === "number"){
@@ -114,11 +114,11 @@ export class EmbedPlusBuilder extends EmbedBuilder {
         }
         return this;
     }
-    public setAsset(asset: "thumbnail" | "image", source: EmbedPlusAssetData){
+    setAsset(asset: "thumbnail" | "image", source: EmbedPlusAssetData){
         this.update({ [asset]: source });
         return this;
     }
-    public setElementImageURL(element: "thumbnail" | "image" | "author" | "footer", url: string | null){
+    setElementImageURL(element: "thumbnail" | "image" | "author" | "footer", url: string | null){
         switch(element){
             case "thumbnail":
             case "image":{
@@ -148,7 +148,7 @@ export class EmbedPlusBuilder extends EmbedBuilder {
 
 export type EmbedPlusProperty<P extends keyof EmbedPlusData> = EmbedPlusData[P];
 
-interface CreateEmbedOptions<B extends boolean> extends EmbedPlusOptions {
+export interface CreateEmbedOptions<B extends boolean> extends EmbedPlusOptions {
     array?: B,
     from?: InteractionWithEmbeds | MessageWithEmbeds;
     fromIndex?: number;

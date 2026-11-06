@@ -1,5 +1,5 @@
-import { chars } from "../../constants/chars";
-import { EmbedPlusBuilder } from "./embedplus";
+import { chars } from "../../constants/chars.js";
+import { EmbedPlusBuilder } from "./embedplus.js";
 
 export type EmbedPlusFieldData = { name: string; value: string; inline?: boolean }
 

@@ -1,6 +1,6 @@
 import { AuditLogEvent, Client, Guild, GuildMember } from "discord.js";
-import { vi, describe, it, expect, beforeEach } from "vitest";
-import { guildMemberTimeoutRemove } from "../src/events/members/guildMemberTimeoutRemove";
+import { vi, describe, it, expect, beforeEach } from "bun:test";
+import { guildMemberTimeoutRemove } from "../src/events/members/guildMemberTimeoutRemove.js";
 
 describe("guildMemberTimeoutRemove", () => {
     let mockClient: Client;

@@ -1,5 +1,5 @@
 import { fetchSkinRender, FetchSkinRenderResult } from "#package";
-import { describe, it, expect, vi } from "vitest";
+import { describe, it, expect, vi } from "bun:test";
 
 const validNickname = "RinckoZ_";
 

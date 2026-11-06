@@ -1,16 +1,16 @@
-export type ContextFontWeight = 
-| "thin" | "extralight" | "light" | "regular" 
-| "medium" | "semibold" | "bold" | "extrabold" | "black"
-| "100" | "200" | "300" | "400" | "500" | "600" | "700" | "800" | "900";
+export type ContextFontWeight =
+    | "thin" | "extralight" | "light" | "regular"
+    | "medium" | "semibold" | "bold" | "extrabold" | "black"
+    | "100" | "200" | "300" | "400" | "500" | "600" | "700" | "800" | "900";
 
-export type ContextFontStyle = 
-| "italic" 
-| "italic underline" 
-| "italic strikethrough"
-| "italic strikethrough underline"
-| "strikethrough" 
-| "strikethrough underline"
-| "underline"
+export type ContextFontStyle =
+    | "italic"
+    | "italic underline"
+    | "italic strikethrough"
+    | "italic strikethrough underline"
+    | "strikethrough"
+    | "strikethrough underline"
+    | "underline"
 
 export interface ContextTextMetrics {
     readonly actualBoundingBoxAscent: number;

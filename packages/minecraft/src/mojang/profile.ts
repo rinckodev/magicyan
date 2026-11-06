@@ -1,6 +1,6 @@
-import type { FetchResult } from "@magicyan/config";
-import { RouteBases } from "../index";
-import { notOkResult } from "../helpers/result";
+import { RouteBases } from "../index.js";
+import { notOkResult } from "../helpers/result.js";
+import type { FetchResult } from "../utils.js";
 
 export interface MinecraftProfile {
     /** UUID of the player. */

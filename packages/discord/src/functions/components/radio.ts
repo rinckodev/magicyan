@@ -1,4 +1,4 @@
-import { RadioGroupBuilder, RadioGroupComponentData } from "discord.js";
+import { RadioGroupBuilder, type RadioGroupComponentData } from "discord.js";
 
 export type CreateRadioGroup = Omit<RadioGroupComponentData, "type">;
 

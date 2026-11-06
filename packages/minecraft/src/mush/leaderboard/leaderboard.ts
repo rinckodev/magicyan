@@ -1,17 +1,17 @@
-import type { FetchResult } from "@magicyan/config";
-import { notOkResult } from "../../helpers/result";
-import { convertKeysToCamelCase } from "../../helpers/format";
-import { RouteBases } from "../../index";
-import type { MushLeaderboardGame, MushLeaderboardGameStats, MushLeaderboardItem } from "./base";
-import type { MushBedwarsLeaderboardItem } from "./bedwars";
-import type { MushCTFLeaderboardItem } from "./ctf";
-import type { MushHGLeaderboardItem } from "./hg";
-import type { MushMurderLeaderboardItem } from "./murder";
-import type { MushPartyLeaderboardItem } from "./party";
-import type { MushPvpLeaderboardItem } from "./pvp";
-import type { MushQuickbuildersLeaderboardItem } from "./quickbuilders";
-import type { MushSkywarsLeaderboardItem } from "./skywars";
+import { notOkResult } from "../../helpers/result.js";
+import { convertKeysToCamelCase } from "../../helpers/format.js";
+import { RouteBases } from "../../index.js";
+import type { MushLeaderboardGame, MushLeaderboardGameStats, MushLeaderboardItem } from "./base.js";
+import type { MushBedwarsLeaderboardItem } from "./bedwars.js";
+import type { MushCTFLeaderboardItem } from "./ctf.js";
+import type { MushHGLeaderboardItem } from "./hg.js";
+import type { MushMurderLeaderboardItem } from "./murder.js";
+import type { MushPartyLeaderboardItem } from "./party.js";
+import type { MushPvpLeaderboardItem } from "./pvp.js";
+import type { MushQuickbuildersLeaderboardItem } from "./quickbuilders.js";
+import type { MushSkywarsLeaderboardItem } from "./skywars.js";
 import _ from "lodash";
+import type { FetchResult } from "../../utils.js";
 
 export type MushLeaderboard<T extends MushLeaderboardGame> = {
     bedwars: MushBedwarsLeaderboardItem[];

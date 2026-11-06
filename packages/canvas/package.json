@@ -22,30 +22,27 @@
     "homepage": "https://github.com/rinckodev/magicyan/tree/main/packages/canvas#readme",
     "exports": {
         ".": {
-            "types": "./dist/index.d.ts",
-            "import": "./dist/index.mjs",
-            "require": "./dist/index.cjs"
+            "import": "./build/index.ts",
+            "types": "./build/index.d.ts"
         }
     },
-    "main": "./dist/index.cjs",
-    "module": "./dist/index.mjs",
-    "types": "./dist/index.d.ts",
     "files": [
-        "dist"
+        "build"
     ],
     "scripts": {
-        "build": "unbuild",
-        "dev": "tsx playground/index.ts",
-        "test": "vitest"
+        "build": "bun run ./build.ts",
+        "postbuild": "tsc",
+        "dev": "bun run ./playground/index.ts"
     },
     "devDependencies": {
-        "@magicyan/config": "*",
-        "tsx": "^4.7.0",
-        "unbuild": "^2.0.0",
-        "vite-tsconfig-paths": "^5.1.0",
-        "vitest": "^2.1.4"
+        "@magicyan/config": "*"
     },
     "peerDependencies": {
         "@napi-rs/canvas": "^0.1.78"
+    },
+    "imports": {
+        "#package": [
+            "./src/index.ts"
+        ]
     }
 }

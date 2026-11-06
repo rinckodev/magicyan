@@ -1,4 +1,4 @@
-import { MushPlayerAccount } from "../player";
+import type { MushPlayerAccount } from "../player.js";
 
 export const mushLeaderboardGames = [
     "bedwars",

@@ -1,5 +1,5 @@
-import { RouteBases } from "../index";
-import { FetchResult } from "@magicyan/config";
+import { RouteBases } from "../index.js";
+import type { FetchResult } from "../utils.js";
 
 export type FetchServerIconResult = FetchResult<{
     buffer: Buffer,

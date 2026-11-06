@@ -1,6 +1,6 @@
-import { RouteBases } from "../index";
-import { SkinModelType } from "./options";
-import type { FetchResult } from "@magicyan/config";
+import { RouteBases } from "../index.js";
+import type { FetchResult } from "../utils.js";
+import type { SkinModelType } from "./options.js";
 
 export interface SkinInfo {
     /** The UUID of the requested player. */

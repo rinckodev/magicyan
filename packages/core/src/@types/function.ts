@@ -1,1 +1,0 @@
-export type FunctionLike = (...args: any[]) => any;

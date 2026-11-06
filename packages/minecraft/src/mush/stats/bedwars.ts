@@ -1,4 +1,4 @@
-import { MushGameBadge } from "./base";
+import type { MushGameBadge } from "./base.js";
 
 export interface MushBedWarsStats {
     assists: number;

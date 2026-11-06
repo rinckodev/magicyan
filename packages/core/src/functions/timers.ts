@@ -1,4 +1,4 @@
-interface CreateIntervalOptions {
+export interface CreateIntervalOptions {
     time: number;
     immediately?: boolean;
     run(stop: () => void): void;
@@ -15,7 +15,7 @@ export function createInterval(options: CreateIntervalOptions){
     return { timer, stop: () => clearInterval(timer) };
 }
 
-interface CreateTimeoutOptions {
+export interface CreateTimeoutOptions {
     delay: number;
     run(): void;
 }
@@ -25,7 +25,7 @@ export function createTimeout(options: CreateTimeoutOptions){
     return { timer, stop: () => clearTimeout(timer) };
 }
 
-interface CreateLoopIntervalOptions<T> {
+export interface CreateLoopIntervalOptions<T> {
     array: T[]
     time: number;
     immediately?: boolean;

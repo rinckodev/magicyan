@@ -22,33 +22,28 @@
   "homepage": "https://github.com/rinckodev/magicyan/tree/main/packages/discord#readme",
   "exports": {
     ".": {
-      "types": "./dist/index.d.ts",
-      "import": "./dist/index.mjs",
-      "require": "./dist/index.cjs"
+      "import": "./build/index.ts",
+      "types": "./build/index.d.ts"
     }
   },
-  "main": "./dist/index.cjs",
-  "module": "./dist/index.mjs",
-  "types": "./dist/index.d.ts",
-  "files": [
-    "dist"
-  ],
+  "files": ["build"],
   "scripts": {
-    "build": "unbuild",
-    "dev": "tsx --env-file=.env playground/index.ts",
-    "test": "vitest"
+    "build": "bun run ./build.ts",
+    "postbuild": "tsc",
+    "dev": "bun run ./playground/index.ts"
   },
   "peerDependencies": {
     "discord.js": "^14.26.0"
   },
   "devDependencies": {
-    "@magicyan/config": "*",
-    "tsx": "^4.19.3",
-    "unbuild": "^2.0.0",
-    "vite-tsconfig-paths": "^5.1.4",
-    "vitest": "^2.1.9"
+    "@magicyan/config": "*"
   },
   "dependencies": {
     "@magicyan/core": "*"
+  },
+  "imports": {
+    "#package": [
+      "./src/index.ts"
+    ]
   }
 }

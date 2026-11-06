@@ -3,7 +3,7 @@ import { AttachmentBuilder, EmbedBuilder } from "discord.js";
 type ImageFileExtention = "png" | "jpg" | "gif" | "webp";
 type ImageElementProperty = "author" | "thumbnail" | "image" | "footer";
 
-interface CreateEmbedFilesOptions {
+export interface CreateEmbedFilesOptions {
     ignore?: ImageElementProperty[]
     extentions?: Partial<Record<ImageElementProperty, ImageFileExtention>>;
     names?: Partial<Record<ImageElementProperty, string>>;

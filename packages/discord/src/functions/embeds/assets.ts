@@ -1,5 +1,5 @@
 import { type EmbedAssetData, Attachment, AttachmentBuilder } from "discord.js";
-import { isAttachment } from "../../guards/attachment";
+import { isAttachment } from "../../guards/attachment.js";
 
 export type EmbedPlusAssetData = string | Attachment | AttachmentBuilder | EmbedAssetData | undefined | null;
 

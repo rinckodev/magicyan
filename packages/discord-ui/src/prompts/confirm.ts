@@ -1,4 +1,4 @@
-import { ActionRowBuilder, ButtonBuilder, ButtonInteraction, ButtonStyle, ComponentType, InteractionButtonComponentData, Message } from "discord.js";
+import { ActionRowBuilder, ButtonBuilder, ButtonInteraction, ButtonStyle, ComponentType, type InteractionButtonComponentData, Message } from "discord.js";
 
 type ConfirmPromptButtons = Record<"confirm" | "cancel", InteractionButtonComponentData>;
 const originalButtons: ConfirmPromptButtons = {

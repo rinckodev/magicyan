@@ -1,6 +1,6 @@
-import { ButtonComponent, ChannelSelectMenuComponent, ComponentType, ContainerComponent, FileComponent, MediaGalleryComponent, MentionableSelectMenuComponent, MessageActionRowComponent, RoleSelectMenuComponent, SectionComponent, SeparatorComponent, StringSelectMenuComponent, TextDisplayComponent, ThumbnailComponent, UserSelectMenuComponent } from "discord.js";
-import { MessageComponentSource, MessageComponentWithId } from "./utils";
-import { flattenMessageComponents } from "./flatten";
+import { ButtonComponent, ChannelSelectMenuComponent, ComponentType, ContainerComponent, FileComponent, MediaGalleryComponent, MentionableSelectMenuComponent, type MessageActionRowComponent, RoleSelectMenuComponent, SectionComponent, SeparatorComponent, StringSelectMenuComponent, TextDisplayComponent, ThumbnailComponent, UserSelectMenuComponent } from "discord.js";
+import type { MessageComponentSource, MessageComponentWithId } from "./utils.js";
+import { flattenMessageComponents } from "./flatten.js";
 
 /**
  * Finds a component by its identifier.

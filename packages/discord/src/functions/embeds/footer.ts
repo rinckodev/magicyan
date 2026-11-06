@@ -1,5 +1,5 @@
 import { type EmbedFooterData } from "discord.js";
-import { chars } from "../../constants/chars";
+import { chars } from "../../constants/chars.js";
 
 export type EmbedPlusFooterData = { text?: string | null; iconURL?: string | null; }
 

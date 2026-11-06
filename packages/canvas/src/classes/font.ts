@@ -1,6 +1,6 @@
 import type { CanvasFontKerning, CanvasTextAlign, CanvasTextBaseline, SKRSContext2D } from "@napi-rs/canvas";
-import { ContextFontStyle, ContextFontWeight } from "../types/font";
-import { StrOr } from "../types/utils";
+import type { ContextFontStyle, ContextFontWeight } from "../types/font.js";
+import type { StrOr } from "../types/utils.js";
 
 export interface CanvasContextFontProps {
     family?: string;

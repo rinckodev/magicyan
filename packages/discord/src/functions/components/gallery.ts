@@ -1,5 +1,5 @@
-import { Attachment, AttachmentBuilder, MediaGalleryBuilder, MediaGalleryItemData } from "discord.js";
-import { isAttachment } from "../../guards/attachment";
+import { Attachment, AttachmentBuilder, MediaGalleryBuilder, type MediaGalleryItemData } from "discord.js";
+import { isAttachment } from "../../guards/attachment.js";
 import { isDefined } from "@magicyan/core";
 
 export type MediaGallerySource =

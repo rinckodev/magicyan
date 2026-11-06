@@ -1,7 +1,7 @@
-import { type LinkButtonComponentData, ActionRowBuilder, ButtonBuilder, ButtonStyle, ComponentEmojiResolvable } from "discord.js";
-import { createRow } from "./row";
+import { type LinkButtonComponentData, ActionRowBuilder, ButtonBuilder, ButtonStyle, type ComponentEmojiResolvable } from "discord.js";
+import { createRow } from "./row.js";
 
-interface CreateLinkButtonData extends Omit<LinkButtonComponentData, "style" | "type"> {}
+export interface CreateLinkButtonData extends Omit<LinkButtonComponentData, "style" | "type"> {}
 export function createLinkButton(link: string, label?: string, emoji?: ComponentEmojiResolvable): ButtonBuilder
 export function createLinkButton(data: CreateLinkButtonData): ButtonBuilder
 export function createLinkButton(data: CreateLinkButtonData | string, label?: string, emoji?: ComponentEmojiResolvable): ButtonBuilder {

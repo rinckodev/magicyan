@@ -1,4 +1,4 @@
-import { AuditLogEvent, ClientEvents, GuildMember, User } from "discord.js";
+import { AuditLogEvent, type ClientEvents, GuildMember, User } from "discord.js";
 
 export type GuildMemberTimeoutAddEvent = [member: GuildMember, executor: GuildMember, expireAt: Date, reason: string | null];
 

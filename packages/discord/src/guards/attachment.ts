@@ -1,5 +1,5 @@
 import { Attachment, AttachmentBuilder } from "discord.js";
-import { hasConstructor } from "./utils";
+import { hasConstructor } from "./utils.js";
 
 /**
  * Checks whether the given value is an {@link Attachment} or an {@link AttachmentBuilder}.

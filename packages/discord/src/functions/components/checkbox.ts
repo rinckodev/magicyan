@@ -1,4 +1,4 @@
-import { CheckboxBuilder, CheckboxGroupBuilder, CheckboxGroupComponentData, type CheckboxComponentData } from "discord.js";
+import { CheckboxBuilder, CheckboxGroupBuilder, type CheckboxGroupComponentData, type CheckboxComponentData } from "discord.js";
 
 export type CreateCheckboxData = Omit<CheckboxComponentData, "type">;
 

@@ -1,5 +1,5 @@
 import { equalsIgnoreCase, includesIgnoreCase } from "#package";
-import { expect, it, describe } from "vitest";
+import { expect, it, describe } from "bun:test";
 
 describe("equalsIgnoreCase", () => {
     it("should return true when the strings are equal, ignoring case differences", () => {

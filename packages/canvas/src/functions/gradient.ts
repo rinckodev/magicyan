@@ -1,6 +1,6 @@
-import type { StrOr } from "../types/utils";
-import type { ContextGradient } from "../types/gradient";
-import type { CssColors } from "../types/colors";
+import type { StrOr } from "../types/utils.js";
+import type { ContextGradient } from "../types/gradient.js";
+import type { CssColors } from "../types/colors.js";
 
 export type ContextGradientStops = Record<number, StrOr<CssColors>>;
 

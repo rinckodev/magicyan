@@ -1,4 +1,4 @@
-import { withProperties } from "./with";
+import { withProperties } from "./with.js";
 
 type TimeUnit = "seconds" | "minutes" | "hours" | "days";
 

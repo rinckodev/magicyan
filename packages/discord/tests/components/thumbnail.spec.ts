@@ -1,4 +1,4 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect } from "bun:test";
 import { createThumbnail } from "#package";
 import { ThumbnailBuilder, AttachmentBuilder } from "discord.js";
 

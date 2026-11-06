@@ -1,5 +1,5 @@
 import { randomNumber, random, parseIntOrDefault, parseFloatOrDefault } from "#package";
-import { describe, it, expect } from "vitest";
+import { describe, it, expect } from "bun:test";
 
 describe("randomNumber", () => {
     it("should return a number between the min and max values (inclusive)", () => {

@@ -1,6 +1,6 @@
 import { setTimeout as setSleep } from "node:timers/promises";
-import type { FunctionLike } from "../@types/function";
 import { withProperties } from "./with.js";
+import type { FunctionLike } from "#package";
 
 type ResolveSleepValue<V> = V extends FunctionLike
     ? ReturnType<V>

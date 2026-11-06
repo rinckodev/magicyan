@@ -1,7 +1,7 @@
 import { isDefined } from "@magicyan/core";
-import { Attachment, Collection, ComponentType, LabelBuilder, LabelComponentData, ModalBuilder, ModalData, TextDisplayBuilder, TextDisplayComponentData } from "discord.js";
+import { Attachment, Collection, ComponentType, LabelBuilder, type LabelComponentData, ModalBuilder, type ModalData, TextDisplayBuilder, type TextDisplayComponentData } from "discord.js";
 
-type ModalComponents =
+export type ModalComponents =
     | LabelBuilder
     | TextDisplayBuilder
     | string
@@ -9,12 +9,12 @@ type ModalComponents =
     | boolean
     | undefined
 
-type ResolveModalData =
+export type ResolveModalData =
     | { fields: { fields: Collection<string, ModalData> } }
     | { fields: Collection<string, ModalData> }
     | Collection<string, ModalData>;
 
-type ModalFieldsRecord = Record<string, string | string[] | boolean | null>;
+export type ModalFieldsRecord = Record<string, string | string[] | boolean | null>;
 
 /**
  * Converts modal submitted fields into a plain record object, mapping each component `customId` to its value.
@@ -87,7 +87,7 @@ export function modalFieldsToRecord<const T = ModalFieldsRecord>(data: ResolveMo
     return parse ? parse(record) : record;
 }
 
-type ModalFields = (LabelComponentData | TextDisplayComponentData)[];
+export type ModalFields = (LabelComponentData | TextDisplayComponentData)[];
 
 export function createModalFields(...components: ModalComponents[]): ModalFields {
     return components

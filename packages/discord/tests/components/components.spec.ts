@@ -1,6 +1,6 @@
 import { createComponents } from "#package";
 import { ActionRowBuilder, AttachmentBuilder, ButtonBuilder, MediaGalleryBuilder, TextDisplayBuilder } from "discord.js";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "bun:test";
 
 describe("createComponents", () => {
     it("should create a TextDisplayBuilder from a string", () => {

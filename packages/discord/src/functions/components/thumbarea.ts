@@ -1,6 +1,6 @@
 import { SectionBuilder, TextDisplayBuilder } from "discord.js";
-import { createSection, SectionThumbnailAccessory } from "./section";
-import { createTextDisplay } from "./text";
+import { createSection, type SectionThumbnailAccessory } from "./section.js";
+import { createTextDisplay } from "./text.js";
 
 export type ThumbAreaThumbnail = SectionThumbnailAccessory | null | undefined;
 

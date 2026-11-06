@@ -1,5 +1,5 @@
 import { isDefined } from "@magicyan/core";
-import { APIFileUploadComponent, FileUploadBuilder } from "discord.js";
+import { type APIFileUploadComponent, FileUploadBuilder } from "discord.js";
 
 export interface FileUploadData {
     customId?: string;

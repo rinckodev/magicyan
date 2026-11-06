@@ -1,6 +1,6 @@
 import { createModalFields, createModalInput, modalFieldsToRecord } from "#package";
 import { ActionRowBuilder, Attachment, Collection, ComponentType, LabelBuilder, TextDisplayBuilder, TextInputBuilder, TextInputStyle } from "discord.js";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "bun:test";
 
 describe("createModalInput", () => {
     it("should create an ActionRowBuilder with a TextInputBuilder", () => {

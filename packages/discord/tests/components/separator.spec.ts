@@ -1,4 +1,4 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect } from "bun:test";
 import { createSeparator, Separator } from "#package";
 import { SeparatorBuilder, SeparatorSpacingSize } from "discord.js";
 

@@ -1,5 +1,5 @@
 import { brBuilder, capitalize, limitText, notFound, replaceText, spaceBuilder } from "#package";
-import { expect, it, describe } from "vitest";
+import { expect, it, describe } from "bun:test";
 
 describe("notFound", () => {
     it("should return the value if it is not null", () => {

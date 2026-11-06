@@ -1,7 +1,7 @@
-import { ActionRowBuilder, TextInputBuilder, TextInputComponentData, TextInputStyle } from "discord.js";
-import { createRow } from "./row";
+import { ActionRowBuilder, TextInputBuilder, type TextInputComponentData, TextInputStyle } from "discord.js";
+import { createRow } from "./row.js";
 
-type CreateInputData = Partial<Omit<TextInputComponentData, "type" | "label">>;
+export type CreateInputData = Partial<Omit<TextInputComponentData, "type" | "label">>;
 
 export function createTextInput(data: CreateInputData): TextInputBuilder {
     data.style??=TextInputStyle.Short;

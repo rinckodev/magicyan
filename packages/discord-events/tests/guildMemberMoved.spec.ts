@@ -1,6 +1,6 @@
 import { VoiceState, Client, GuildMember, VoiceBasedChannel, Guild } from "discord.js";
-import { vi, describe, it, expect, beforeEach } from "vitest";
-import { guildMemberMoved } from "../src/events/members/guildMemberMoved";
+import { vi, describe, it, expect, beforeEach } from "bun:test";
+import { guildMemberMoved } from "../src/events/members/guildMemberMoved.js";
 
 describe("guildMemberMoved", () => {
     let mockClient: Client;

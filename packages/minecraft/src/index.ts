@@ -1,6 +1,6 @@
-export * from "./constants/api";
+export * from "./constants/api.js";
 
-export * from "./skins";
-export * from "./mojang";
-export * from "./mush";
-export * from "./server";
+export * from "./skins/index.js";
+export * from "./mojang/index.js";
+export * from "./mush/index.js";
+export * from "./server/index.js";

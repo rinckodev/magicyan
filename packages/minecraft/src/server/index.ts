@@ -1,2 +1,2 @@
-export * from "./status";
-export * from "./icon";
+export * from "./status.js";
+export * from "./icon.js";

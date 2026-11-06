@@ -1,6 +1,6 @@
 import { Client, Message, Webhook } from "discord.js";
-import { vi, describe, it, expect, beforeEach } from "vitest";
-import { webhookMessageCreate } from "../src/events/messages/webhookMessageCreate";
+import { vi, describe, it, expect, beforeEach } from "bun:test";
+import { webhookMessageCreate } from "../src/events/messages/webhookMessageCreate.js";
 
 describe("webhookMessageCreate", () => {
     let mockClient: Client;

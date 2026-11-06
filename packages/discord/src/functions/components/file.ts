@@ -1,5 +1,5 @@
-import { APIUnfurledMediaItem, Attachment, AttachmentBuilder, FileBuilder } from "discord.js";
-import { isAttachment } from "../../guards/attachment";
+import { type APIUnfurledMediaItem, Attachment, AttachmentBuilder, FileBuilder } from "discord.js";
+import { isAttachment } from "../../guards/attachment.js";
 
 type FileSource = string | Attachment | AttachmentBuilder
 

@@ -1,5 +1,5 @@
 import { sleep, createInterval, createTimeout, createLoopInterval } from "#package";
-import { describe, it, expect, vi } from "vitest";
+import { describe, it, expect, vi } from "bun:test";
 
 describe('sleep function tests', () => {
   it('should resolve immediately when 0 ms is passed', async () => {

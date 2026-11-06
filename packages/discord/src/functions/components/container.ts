@@ -1,14 +1,14 @@
 import { isDefined } from "@magicyan/core";
-import { ActionRowBuilder, APIContainerComponent, ButtonBuilder, ColorResolvable, ComponentType, ContainerBuilder, ContainerComponent, ContainerComponentBuilder, FileBuilder, MediaGalleryBuilder, Message, resolveColor, SectionBuilder, SeparatorBuilder, TextDisplayBuilder, type ContainerComponentData } from "discord.js";
-import { ComponentData, createComponents } from "./components";
-import { isMessage } from "../../guards/message";
-import { isActionRowBuilder } from "../../guards/components/row";
-import { isSectionBuilder } from "../../guards/components/section";
-import { isButtonBuilder } from "../../guards/components/button";
-import { isTextDisplayBuilder } from "../../guards/components/textdisplay";
-import { isMediaGalleryBuilder } from "../../guards/components/gallery";
-import { isFileBuilder } from "../../guards/components/file";
-import { isSeparatorBuilder } from "../../guards/components/separator";
+import { ActionRowBuilder, type APIContainerComponent, ButtonBuilder, type ColorResolvable, ComponentType, ContainerBuilder, ContainerComponent, type ContainerComponentBuilder, FileBuilder, MediaGalleryBuilder, Message, resolveColor, SectionBuilder, SeparatorBuilder, TextDisplayBuilder, type ContainerComponentData } from "discord.js";
+import { type ComponentData, createComponents } from "./components.js";
+import { isMessage } from "../../guards/message.js";
+import { isActionRowBuilder } from "../../guards/components/row.js";
+import { isSectionBuilder } from "../../guards/components/section.js";
+import { isButtonBuilder } from "../../guards/components/button.js";
+import { isTextDisplayBuilder } from "../../guards/components/textdisplay.js";
+import { isMediaGalleryBuilder } from "../../guards/components/gallery.js";
+import { isFileBuilder } from "../../guards/components/file.js";
+import { isSeparatorBuilder } from "../../guards/components/separator.js";
 
 export type ContainerColor = (string & {}) | ColorResolvable;
 

@@ -1,4 +1,4 @@
-import { Attachment, AttachmentBuilder, ThumbnailBuilder, ThumbnailComponentData } from "discord.js";
+import { Attachment, AttachmentBuilder, ThumbnailBuilder, type ThumbnailComponentData } from "discord.js";
 
 export type ThumbnailData =
     | Partial<Omit<ThumbnailComponentData, "type">>

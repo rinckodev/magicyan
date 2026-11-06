@@ -1,5 +1,5 @@
 import { rgbToHex, hexToRgb } from "#package";
-import { expect, it, describe } from "vitest";
+import { expect, it, describe } from "bun:test";
 
 describe("Test convert functions", () => {
 

@@ -1,7 +1,7 @@
 import { ActionRowBuilder, ButtonBuilder } from "discord.js";
-import { AnySelectMenuBuilder, isAnySelectMenuBuilder } from "./selectmenu";
-import { isButtonBuilder } from "./button";
-import { hasConstructor } from "../utils";
+import { type AnySelectMenuBuilder, isAnySelectMenuBuilder } from "./selectmenu.js";
+import { isButtonBuilder } from "./button.js";
+import { hasConstructor } from "../utils.js";
 
 /**
  * Checks whether the given value is an {@link ActionRowBuilder}, optionally filtered by component type.

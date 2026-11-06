@@ -1,4 +1,4 @@
-import { ActionRowBuilder, ButtonBuilder, ButtonInteraction, ButtonStyle, ComponentType, EmbedBuilder, InteractionButtonComponentData, Message } from "discord.js";
+import { ActionRowBuilder, ButtonBuilder, ButtonInteraction, ButtonStyle, ComponentType, EmbedBuilder, type InteractionButtonComponentData, Message } from "discord.js";
 
 type PaginationMenuButtons = Record<"next" | "home" | "previous" | "close" | "action", InteractionButtonComponentData>;
 const originalButtons: PaginationMenuButtons = {

@@ -1,11 +1,11 @@
 import { isDefined } from "@magicyan/core";
-import { ActionRowBuilder, Attachment, AttachmentBuilder, type ContainerBuilder, ContainerComponentBuilder as DiscordContainerComponentBuilder, FileBuilder, MediaGalleryBuilder, type MessageActionRowComponentBuilder, SectionBuilder, SeparatorBuilder, TextDisplayBuilder } from "discord.js";
-import { isAttachment } from "../../guards/attachment";
-import { isButtonBuilder } from "../../guards/components/button";
-import { isAnySelectMenuBuilder } from "../../guards/components/selectmenu";
-import { createMediaGallery } from "./gallery";
-import { createRow } from "./row";
-import { createTextDisplay } from "./text";
+import { ActionRowBuilder, Attachment, AttachmentBuilder, type ContainerBuilder, type ContainerComponentBuilder as DiscordContainerComponentBuilder, FileBuilder, MediaGalleryBuilder, type MessageActionRowComponentBuilder, SectionBuilder, SeparatorBuilder, TextDisplayBuilder } from "discord.js";
+import { isAttachment } from "../../guards/attachment.js";
+import { isButtonBuilder } from "../../guards/components/button.js";
+import { isAnySelectMenuBuilder } from "../../guards/components/selectmenu.js";
+import { createMediaGallery } from "./gallery.js";
+import { createRow } from "./row.js";
+import { createTextDisplay } from "./text.js";
 
 export type MagicComponentData =
     | string
