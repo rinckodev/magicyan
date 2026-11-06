@@ -69,7 +69,7 @@ export function getMessageURLInfo(url: string): MessageURLInfo {
 }
 
 export async function fetchMessageFromURL(guild: Guild, url: string): Promise<Message<true> | null>
-export async function fetchMessageFromURL(client: Client | Client, url: string): Promise<Message | null>
+export async function fetchMessageFromURL(client: Client, url: string): Promise<Message | null>
 export async function fetchMessageFromURL(gc: Guild | Client, url: string): Promise<Message | null> {
     const { messageId, channelId } = getMessageURLInfo(url);
     

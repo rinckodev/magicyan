@@ -1,6 +1,6 @@
 {
   "name": "@magicyan/discord",
-  "version": "1.7.4",
+  "version": "1.7.5",
   "description": "Simple functions to facilitate discord bot development",
   "license": "MIT",
   "type": "module",
