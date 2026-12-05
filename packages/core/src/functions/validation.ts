@@ -12,6 +12,8 @@
  * const invalidEmail = isEmail("example@domain");
  * console.log(invalidEmail); // Output: false
  * ```
+ * 
+ * @deprecated use standard schema libs instead
  */
 export function isEmail(email: string): boolean {
     return new RegExp(/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/).test(email);
@@ -30,6 +32,8 @@ export function isEmail(email: string): boolean {
  * const invalidUrl = isUrl("example.com");
  * console.log(invalidUrl); // Output: false
  * ```
+ * @deprecated use standard schema libs instead
+ * 
  */
 export function isUrl(url: string): boolean {
   	return new RegExp(/^(https?|ftp):\/\/[^\s/$.?#].[^\s]*$/).test(url);
@@ -48,6 +52,9 @@ export function isUrl(url: string): boolean {
  * const isNotNumericText = isNumeric("123a45");
  * console.log(isNotNumericText); // Output: false
  * ```
+ * 
+ * @deprecated use standard schema libs instead
+ * 
  */
 export function isNumeric(text: string): boolean {
   	return new RegExp(/^\d+$/).test(text);

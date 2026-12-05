@@ -29,7 +29,7 @@
   "files": ["build"],
   "scripts": {
     "build": "bun run ./build.ts",
-    "postbuild": "tsc",
+    "postbuild": "bun check",
     "dev": "bun run ./playground/index.ts"
   },
   "peerDependencies": {
