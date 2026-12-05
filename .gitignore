@@ -27,6 +27,8 @@ out/
 build
 dist
 
+/ref.ts
+
 
 # Debug
 npm-debug.log*

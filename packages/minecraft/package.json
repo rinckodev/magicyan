@@ -22,7 +22,7 @@
     "homepage": "https://github.com/rinckodev/magicyan/tree/main/packages/minecraft#readme",
     "exports": {
         ".": {
-            "import": "./build/index.ts",
+            "import": "./build/index.js",
             "types": "./build/index.d.ts"
         }
     },
