@@ -130,7 +130,7 @@ export class ContainerPlusBuilder extends ContainerBuilder {
                 .at(index)
             : this.components.at(index);
     }
-    public get buttonComponents() {
+    public get buttonComponents(): ButtonBuilder[] {
         return this.components
             .filter(
                 comp =>

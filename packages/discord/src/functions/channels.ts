@@ -8,16 +8,19 @@ type GetChannelType<Type extends GuildChannelType> = Extract<NonNullable<Command
         ? ChannelType.PublicThread | ChannelType.AnnouncementThread
         : Type;
 }>
+/** @deprecated  */
 export function findChannel<Type extends GuildChannelType = ChannelType.GuildText>(guild: Guild, type?: Type){
     const channelType = type ?? ChannelType.GuildText;
     const cache = guild.channels.cache;
     return {
+        /** @deprecated  */
         byId(id: string): GetChannelType<Type> | undefined {
             return cache.find(c => 
                 c.id === id && 
                 c.type === channelType
             ) as GetChannelType<Type>;
         },
+        /** @deprecated  */
         byName(name: string, and: FindChannelFilter<Type> = () => true): GetChannelType<Type> | undefined {
             return cache.find(c => 
                 c.name === name && 
@@ -25,11 +28,14 @@ export function findChannel<Type extends GuildChannelType = ChannelType.GuildTex
                 and(c as GetChannelType<Type>)
             ) as GetChannelType<Type>;
         },
+        /** @deprecated  */
         byFilter(filter: FindChannelFilter<Type>): GetChannelType<Type> | undefined{
             return cache.find(c => c.type == type && filter(c as GetChannelType<Type>)) as GetChannelType<Type>;
         },
+        /** @deprecated  */
         inCategoryId(id: string){
             return {
+                /** @deprecated  */
                 byId(id: string): GetChannelType<Type> | undefined {
                     return cache.find(c => 
                         c.id === id && 
@@ -37,6 +43,7 @@ export function findChannel<Type extends GuildChannelType = ChannelType.GuildTex
                         c.parentId == id
                     ) as GetChannelType<Type>;
                 },
+                /** @deprecated  */
                 byName(name: string, and: FindChannelFilter<Type> = () => true): GetChannelType<Type> | undefined {
                     return cache.find(c => 
                         c.name === name && 
@@ -45,6 +52,7 @@ export function findChannel<Type extends GuildChannelType = ChannelType.GuildTex
                         and(c as GetChannelType<Type>)
                     ) as GetChannelType<Type>;
                 },
+                /** @deprecated  */
                 byFilter(filter: FindChannelFilter<Type>): GetChannelType<Type> | undefined{
                     return cache.find(c => 
                         c.type === channelType && 
@@ -54,8 +62,10 @@ export function findChannel<Type extends GuildChannelType = ChannelType.GuildTex
                 },
             };
         },
+        /** @deprecated  */
         inCategoryName(name: string){
             return {
+                /** @deprecated  */
                 byId(id: string): GetChannelType<Type> | undefined {
                     return cache.find(c => 
                         c.id === id && 
@@ -63,6 +73,7 @@ export function findChannel<Type extends GuildChannelType = ChannelType.GuildTex
                         c.parent?.name == name
                     ) as GetChannelType<Type>;
                 },
+                /** @deprecated  */
                 byName(name: string, and: FindChannelFilter<Type> = () => true): GetChannelType<Type> | undefined {
                     return cache.find(c => 
                         c.name === name && 
@@ -71,6 +82,7 @@ export function findChannel<Type extends GuildChannelType = ChannelType.GuildTex
                         and(c as GetChannelType<Type>)
                     ) as GetChannelType<Type>;
                 },
+                /** @deprecated  */
                 byFilter(filter: FindChannelFilter<Type>): GetChannelType<Type> | undefined{
                     return cache.find(c => 
                         c.type === channelType && 

@@ -21,14 +21,10 @@ import { hasConstructor } from "./utils.js";
  */
 export function isAttachment(value: unknown): value is Attachment | AttachmentBuilder {
     return value instanceof Attachment || 
-        value instanceof AttachmentBuilder ||
-        (
+        value instanceof AttachmentBuilder || (
             hasConstructor(value) &&
-            [
-                Attachment.name,
-                AttachmentBuilder.name,
-            ].some(name =>
-                name === value.constructor.name
+            [Attachment.name,AttachmentBuilder.name].some(
+                name =>name === value.constructor.name
             )
         );
 }

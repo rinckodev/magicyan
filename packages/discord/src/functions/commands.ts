@@ -2,25 +2,29 @@ import { type ApplicationCommand, chatInputApplicationCommandMention, Client, ty
 
 type FindCommandFilter = (command: ApplicationCommand) => boolean
 
+/** @deprecated  */
 export function findCommand(guildOrClient: Guild | Client<true>){
     const commands = guildOrClient instanceof Client
         ? guildOrClient.application.commands.cache
         : guildOrClient.commands.cache;
 
     return {
+        /** @deprecated  */
         byName(name: string, and: FindCommandFilter = () => true){
             return commands.find(command => command.name === name && and(command));
         },
+        /** @deprecated  */
         byId(id: string){
             return commands.get(id);
         },
+        /** @deprecated  */
         byFilter(filter: FindCommandFilter){
             return commands.find(filter);
         }
     };
 }
 
-interface CommandMentionData { id: string; name: string }
+export interface CommandMentionData { id: string; name: string }
 export function commandMention(command: CommandMentionData, group?: string, subcommand?: string): string
 export function commandMention(command: CommandMentionData, subcommand?: string): string
 export function commandMention(command: CommandMentionData, a?: string, b?: string): string {

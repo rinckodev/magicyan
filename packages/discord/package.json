@@ -1,7 +1,7 @@
 {
   "name": "@magicyan/discord",
-  "version": "1.7.5",
-  "description": "Simple functions to facilitate discord bot development",
+  "version": "1.8.0",
+  "description": "Utility functions for discord.js structures, for better readability and simplicity",
   "license": "MIT",
   "type": "module",
   "publishConfig": {
@@ -22,7 +22,7 @@
   "homepage": "https://github.com/rinckodev/magicyan/tree/main/packages/discord#readme",
   "exports": {
     ".": {
-      "import": "./build/index.ts",
+      "import": "./build/index.js",
       "types": "./build/index.d.ts"
     }
   },
@@ -36,7 +36,9 @@
     "discord.js": "^14.26.0"
   },
   "devDependencies": {
-    "@magicyan/config": "*"
+    "@magicyan/config": "*",
+    "@types/bun": "^1.4.5",
+    "@types/node": "^26.6.11"
   },
   "dependencies": {
     "@magicyan/core": "*"
