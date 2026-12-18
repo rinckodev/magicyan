@@ -28,8 +28,9 @@
   },
   "files": ["build"],
   "scripts": {
+    "prebuild": "bun check",
     "build": "bun run ./build.ts",
-    "postbuild": "bun check",
+    "postbuild": "tsc",
     "dev": "bun run ./playground/index.ts"
   },
   "peerDependencies": {

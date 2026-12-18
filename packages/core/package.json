@@ -1,6 +1,6 @@
 {
     "name": "@magicyan/core",
-    "version": "1.3.0",
+    "version": "1.3.1",
     "description": "A collection of simple, lightweight utility functions for common tasks in projects.",
     "license": "MIT",
     "type": "module",
@@ -28,8 +28,9 @@
     },
     "files": ["build"],
     "scripts": {
+        "prebuild": "bun check",
         "build": "bun run ./build.ts",
-        "postbuild": "bun check",
+        "postbuild": "tsc",
         "dev": "bun run ./playground/index.ts"
     },
     "devDependencies": {
