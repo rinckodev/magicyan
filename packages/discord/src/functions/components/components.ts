@@ -1,5 +1,5 @@
 import { isDefined } from "@magicyan/core";
-import { ActionRowBuilder, Attachment, AttachmentBuilder, type ContainerBuilder, type ContainerComponentBuilder as DiscordContainerComponentBuilder, FileBuilder, MediaGalleryBuilder, type MessageActionRowComponentBuilder, SectionBuilder, SeparatorBuilder, TextDisplayBuilder } from "discord.js";
+import { ActionRowBuilder, Attachment, AttachmentBuilder, CollapsibleBuilder, type ContainerBuilder, type ContainerComponentBuilder as DiscordContainerComponentBuilder, FileBuilder, MediaGalleryBuilder, type MessageActionRowComponentBuilder, SectionBuilder, SeparatorBuilder, TextDisplayBuilder } from "discord.js";
 import { isAttachment } from "../../guards/attachment.js";
 import { isButtonBuilder } from "../../guards/components/button.js";
 import { isAnySelectMenuBuilder } from "../../guards/components/selectmenu.js";
@@ -19,6 +19,7 @@ export type ComponentBuildersData =
     | FileBuilder
     | SectionBuilder
     | MediaGalleryBuilder
+    | CollapsibleBuilder
     | ActionRowBuilder<MessageActionRowComponentBuilder>;
 
 export type ComponentData =

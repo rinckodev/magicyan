@@ -50,6 +50,6 @@ export function createThumbArea(argA: ThumbAreaData | string, argB?: ThumbAreaTh
             : argA;
 
     return data.thumbnail
-        ? createSection(data.content, data.thumbnail) 
+        ? createSection(data.content, data.thumbnail)
         : createTextDisplay(data.content); 
 }

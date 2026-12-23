@@ -1,5 +1,5 @@
-import { CustomItents, findMessageComponentById, flattenMessageComponents } from "#package";
-import { ActionRowBuilder, AttachmentBuilder, ButtonBuilder, ButtonStyle, Client, ComponentType, ContainerBuilder, FileBuilder, MediaGalleryBuilder, MediaGalleryItemBuilder, SectionBuilder, SeparatorBuilder, TextDisplayBuilder, ThumbnailBuilder } from "discord.js";
+import { createColorPicker, createComponents, createLabel, createMenuActionItem, createModal, createOverflowGroup, createOverflowMenu, createRow, CustomItents } from "#package";
+import { Client, GuildMember, MenuActionItemStyle, RouteBases } from "discord.js";
 
 const client = new Client({
     intents: CustomItents.All
@@ -31,96 +31,160 @@ const menuIds = {
 client.on("interactionCreate", async interaction => {
     if (!interaction.isChatInputCommand()) return;
 
-    const container = new ContainerBuilder();
+    const actionFac = (customId: string) => createMenuActionItem({
+        label: customId, customId, emoji: "🧪"
+    });
 
-    container.addSectionComponents(
-        new SectionBuilder()
-            .setId(menuIds.Section)
-            .addTextDisplayComponents(
-                new TextDisplayBuilder()
-                    .setContent("Magicyan is awesome!")
-                    .setId(menuIds.SectionText)
-            )
-            .setThumbnailAccessory(
-                new ThumbnailBuilder()
-                    .setURL(interaction.user.displayAvatarURL())
-                    .setId(menuIds.SectionThumb)
-            )
+    const omenutest = createOverflowMenu(
+        createOverflowGroup(
+            "Group 01",
+            actionFac("group 01 - item 01"),
+            actionFac("group 01 - item 02"),
+            actionFac("group 01 - item 03"),
+            actionFac("group 01 - item 04"),
+        ),
+        createOverflowGroup(
+            "Group 02",
+            actionFac("group 02 - item 01"),
+            actionFac("group 02 - item 02"),
+            actionFac("group 02 - item 03"),
+            actionFac("group 02 - item 04"),
+        )
     )
-    container.addActionRowComponents(
-        new ActionRowBuilder<ButtonBuilder>({
-            id: menuIds.Row,
-            components: [
-                new ButtonBuilder({
-                    id: menuIds.RowButton,
-                    customId: "test",
-                    style: ButtonStyle.Success,
-                    label: "Test"
-                })
-            ]
-        })
+
+    const omenu = createOverflowMenu(
+        createOverflowGroup("Mensagem",
+            createMenuActionItem({
+                customId: `/messages/delete/${interaction.id}`,
+                label: "Excluir mensagem",
+                description: "Remove a mensagem do canal",
+                emoji: "🗑️"
+            }),
+            createMenuActionItem({
+                customId: `/messages/spam/${interaction.id}`,
+                label: "Marcar como spam",
+                description: "Exclui e denuncia para o discord",
+                emoji: "🚫"
+            }),
+            createMenuActionItem({
+                customId: `/messages/ignore/${interaction.id}`,
+                label: "Ignorar denúncia",
+                description: "Manter a mensagem como está",
+                emoji: "✅"
+            }),
+        ),
+        createOverflowGroup("Membro",
+            createMenuActionItem({
+                customId: `/members/timeout/${interaction.user.id}`,
+                label: "Castigo de 10 minutos",
+                description: "Aplica um castigo temporário ao membro",
+                emoji: "⏳",
+                style: MenuActionItemStyle.Danger
+            }),
+            createMenuActionItem({
+                customId: `/members/kick/${interaction.user.id}`,
+                label: "Expulsar membro",
+                description: "Remove o membro do servidor",
+                emoji: "👢",
+                style: MenuActionItemStyle.Danger
+            }),
+            createMenuActionItem({
+                customId: `/members/ban/${interaction.user.id}`,
+                label: "Banir membro",
+                description: "Remove o membro permanentemente do servidor",
+                emoji: "⭕",
+                style: MenuActionItemStyle.Danger
+            }),
+        ),
+        createOverflowGroup("Contexto",
+            createMenuActionItem({
+                url: RouteBases.api,
+                label: "Ver mensagem",
+                emoji: "🔗"
+            }),
+        ),
     )
-    container.addMediaGalleryComponents(
-        new MediaGalleryBuilder()
-            .setId(menuIds.Gallery)
-            .addItems(
-                new MediaGalleryItemBuilder()
-                    .setURL(interaction.user.displayAvatarURL())
-            )
-    )
-    container.addSeparatorComponents(
-        new SeparatorBuilder()
-            .setId(menuIds.Separator)
-    )
-    container.addFileComponents(
-        new FileBuilder()
-            .setId(menuIds.File)
-            .setURL("attachment://file.json")
-    )
-    container.addTextDisplayComponents(
-        new TextDisplayBuilder()
-            .setId(menuIds.Text)
-            .setContent("-# Server")
-    )
+
+    const member = interaction.member as GuildMember;
 
     await interaction.reply({
         flags: ["Ephemeral", "IsComponentsV2"],
-        components: [container],
-        files: [
-            new AttachmentBuilder(Buffer.from("{}", "utf-8"), {
-                name: "file.json"
-            })
-        ]
+        components: createComponents(
+            createRow(omenutest)
+            // createCollapsible(
+            //     createCollapsibleItem({
+            //             label: "test",
+            //             description: "test123",
+            //         },
+            //         createRow(
+            //             new ButtonBuilder({
+            //                 customId: "test1234",
+            //                 label: "test",
+            //                 style: ButtonStyle.Success
+            //             }),
+            //             omenu
+            //         )
+            //     ),
+            //     createCollapsibleItem(
+            //         "Outra sessão",
+            //         createRow(
+            //             new ButtonBuilder({
+            //                 customId: "12",
+            //                 label: "Clique",
+            //                 style: ButtonStyle.Secondary
+            //             }),
+            //         )
+            //     ),
+            //     createCollapsibleItem(
+            //         "Outra sessão",
+            //         "description ".repeat(3), true,
+            //         createThumbArea(
+            //             "test 143",
+            //             createThumbnail(
+            //                 member.displayAvatarURL(),
+            //                 ThumbnailSize.Small
+            //             ),
+            //         ),
+            //         createThumbArea(
+            //             "test 143",
+            //             createThumbnail(
+            //                 member.displayAvatarURL(),
+            //                 ThumbnailSize.Medium
+            //             ),
+            //         ),
+            //         createThumbArea(
+            //             "test 143",
+            //             createThumbnail(
+            //                 member.displayAvatarURL(),
+            //                 ThumbnailSize.Large
+            //             ),
+            //         )
+            //     ),
+            // ),
+            // createRow(
+            //     new ButtonBuilder({
+            //         customId: "test123",
+            //         label: "test",
+            //         style: ButtonStyle.Danger
+            //     }),
+            // )
+        )
     })
 });
 
 client.on("interactionCreate", async interaction => {
-    if (!interaction.isButton()) return;
-    await interaction.deferUpdate();
-
-    const flatten = flattenMessageComponents(interaction);
-
-    const File = findMessageComponentById(flatten, menuIds.File, ComponentType.File)
-    const Gallery = findMessageComponentById(flatten, menuIds.Gallery, ComponentType.MediaGallery)
-    const Row = findMessageComponentById(flatten, menuIds.Row, ComponentType.ActionRow)
-    const RowButton = findMessageComponentById(flatten, menuIds.RowButton, ComponentType.Button)
-    const Section = findMessageComponentById(flatten, menuIds.Section, ComponentType.Section)
-    const SectionText = findMessageComponentById(flatten, menuIds.SectionText, ComponentType.TextDisplay)
-    const SectionThumb = findMessageComponentById(flatten, menuIds.SectionThumb, ComponentType.Thumbnail)
-    const Separator = findMessageComponentById(flatten, menuIds.Separator, ComponentType.Separator)
-    const Text = findMessageComponentById(flatten, menuIds.Text, ComponentType.TextDisplay)
-
-    console.log(
-        File,
-        Gallery,
-        Row,
-        RowButton,
-        Section,
-        SectionText,
-        SectionThumb,
-        Separator,
-        Text,
-    )
+    if (!interaction.isMenuActionItem()) return;
+    
+    await interaction.showModal(createModal(
+        "mymodal",
+        "My modal",
+        createLabel(
+            "test",
+            "test123",
+            createColorPicker("color")
+        )
+    ))
 })
 
 client.login(process.env.BOT_TOKEN);
+

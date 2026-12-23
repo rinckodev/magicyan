@@ -14,7 +14,7 @@ export type ResolveModalData =
     | { fields: Collection<string, ModalData> }
     | Collection<string, ModalData>;
 
-export type ModalFieldsRecord = Record<string, string | string[] | boolean | null>;
+export type ModalFieldsRecord = Record<string, number | string | string[] | boolean | null>;
 
 /**
  * Converts modal submitted fields into a plain record object, mapping each component `customId` to its value.
@@ -29,7 +29,7 @@ export type ModalFieldsRecord = Record<string, string | string[] | boolean | nul
  *
  * @template T The expected return type after optional parsing.
  * @param {ResolveModalData} data - The modal submission data, usually from an interaction.
- * @param {(record: ModalFieldsRecord) => T} [parse] - Optional transform function applied to the resulting record.
+ * @param {(record: ModalFieldsRecord) => T} parse - Optional transform function applied to the resulting record.
  * @returns {ModalFieldsRecord | T} The processed fields as a record, or the parser result if provided.
  *
  * @example
@@ -80,7 +80,9 @@ export function modalFieldsToRecord<const T = ModalFieldsRecord>(data: ResolveMo
             acc[data.customId] = data.value;
             return acc;
         }
-        acc[data.customId] = Array.from(data.values ?? []);
+        acc[data.customId] = data.type == ComponentType.ColorPicker
+            ? data.value
+            : Array.from(data.values ?? []);
         return acc;
     }, {} as ModalFieldsRecord);
 

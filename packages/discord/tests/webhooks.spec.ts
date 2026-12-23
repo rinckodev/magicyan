@@ -1,71 +1,56 @@
-import { describe, it, expect, vi, beforeEach } from "bun:test";
-import { WebhookClient } from "discord.js";
+import { describe, expect, test } from "bun:test";
+import { WebhookClient, type WebhookClientData, type WebhookClientOptions } from "discord.js";
 import { createWebhookClient } from "#package";
 
-// vi.mock("discord.js", async (importOriginal) => {
-//     const mod = await importOriginal() as any;
-//     return {
-//         ...mod,
-//         WebhookClient: vi.fn(),
-//     };
-// });
+const id = "123456789012345678";
+const token = "a".repeat(68);
+const url = `https://discord.com/api/webhooks/${id}/${token}`;
+const options: WebhookClientOptions = { allowedMentions: { parse: [] } };
 
 describe("createWebhookClient", () => {
-    beforeEach(() => {
-        vi.resetAllMocks();
+    test.each<[string, string]>([
+        ["default", url],
+        ["with API version", `https://discord.com/api/v10/webhooks/${id}/${token}`],
+        ["canary", `https://canary.discord.com/api/webhooks/${id}/${token}`],
+        ["ptb", `https://ptb.discord.com/api/webhooks/${id}/${token}`],
+    ])("creates a client from a URL (%s)", (_: string, input: string): void => {
+        const client: WebhookClient | null = createWebhookClient(input);
+
+        expect(client).toBeInstanceOf(WebhookClient);
+        expect(client?.id).toBe(id);
+        expect(client?.token).toBe(token);
     });
 
-    it("should create a WebhookClient with a valid URL without options", () => {
-        const mockUrl = "https://discord.com/api/webhooks/test/webhook";
-        const mockWebhookClient = {} as WebhookClient;
+    test("creates a client from id and token", () => {
+        const client: WebhookClient | null = createWebhookClient({ id, token });
 
-        (WebhookClient as any).mockReturnValue(mockWebhookClient);
-
-        const result = createWebhookClient(mockUrl);
-
-        expect(WebhookClient).toHaveBeenCalledWith({ url: mockUrl }, undefined);
-        expect(result).toBe(mockWebhookClient);
+        expect(client).toBeInstanceOf(WebhookClient);
+        expect(client?.id).toBe(id);
+        expect(client?.token).toBe(token);
     });
 
-    it("should create a WebhookClient with a WebhookClientData object without options", () => {
-        const mockData = {
-            id: "123456",
-            token: "test-token"
-        };
-        const mockWebhookClient = {} as WebhookClient;
+    test("forwards options with a URL", () => {
+        const client: WebhookClient | null = createWebhookClient(url, options);
 
-        (WebhookClient as any).mockReturnValue(mockWebhookClient);
-
-        const result = createWebhookClient(mockData);
-
-        expect(WebhookClient).toHaveBeenCalledWith(mockData, undefined);
-        expect(result).toBe(mockWebhookClient);
+        expect(client?.options.allowedMentions).toEqual({ parse: [] });
     });
 
-    it("should return null when WebhookClient constructor throws an error with URL", () => {
-        const mockUrl = "invalid-url";
+    test("forwards options with id and token", () => {
+        const client: WebhookClient | null = createWebhookClient({ id, token }, options);
 
-        (WebhookClient as any).mockImplementation(() => {
-            throw new Error("Invalid webhook");
-        });
-
-        const result = createWebhookClient(mockUrl);
-
-        expect(result).toBeNull();
+        expect(client?.options.allowedMentions).toEqual({ parse: [] });
     });
 
-    it("should return null when WebhookClient constructor throws an error with data object", () => {
-        const mockData = {
-            id: "invalid-id",
-            token: "invalid-token"
-        };
+    test.each<[string, string]>([
+        ["empty string", ""],
+        ["plain text", "not a url"],
+        ["wrong domain", `https://example.com/api/webhooks/${id}/${token}`],
+        ["missing token", `https://discord.com/api/webhooks/${id}`],
+    ])("returns null for an invalid URL (%s)", (_: string, input: string): void => {
+        expect(createWebhookClient(input)).toBeNull();
+    });
 
-        (WebhookClient as any).mockImplementation(() => {
-            throw new Error("Invalid webhook");
-        });
-
-        const result = createWebhookClient(mockData);
-
-        expect(result).toBeNull();
+    test("returns null when the constructor throws on null data", () => {
+        expect(createWebhookClient(null as unknown as WebhookClientData)).toBeNull();
     });
 });

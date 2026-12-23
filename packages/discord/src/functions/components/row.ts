@@ -1,7 +1,14 @@
-import { isDefined } from "@magicyan/core";
+import { isDefined } from "#package";
 import { type AnyComponentBuilder, ActionRowBuilder, ButtonBuilder } from "discord.js";
 
 export type NullableValues = | null | undefined | boolean;
+
+type RowChild = NullableValues | AnyComponentBuilder | AnyComponentBuilder[];
+
+type ExtractComponent<T> = Extract<
+    T extends readonly (infer U)[] ? U : T,
+    AnyComponentBuilder
+>;
 
 /**
  * Creates an {@link ActionRowBuilder} containing one or more UI components.
@@ -42,12 +49,12 @@ export type NullableValues = | null | undefined | boolean;
  *     })
  * );
  */
-export function createRow<Component extends AnyComponentBuilder>(
-    ...components: (NullableValues | Component | Component[])[]
-): ActionRowBuilder<Component> {
-    return new ActionRowBuilder<Component>({
+export function createRow<Args extends RowChild[]>(
+    ...components: Args
+): ActionRowBuilder<ExtractComponent<Args[number]>> {
+    return new ActionRowBuilder<ExtractComponent<Args[number]>>({
         components: components.flat()
             .filter(c => typeof c !== "boolean")
-            .filter(c => isDefined(c))
+            .filter(c => isDefined(c)) as ExtractComponent<Args[number]>[]
     });
 }

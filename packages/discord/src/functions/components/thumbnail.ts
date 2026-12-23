@@ -1,4 +1,4 @@
-import { Attachment, AttachmentBuilder, ThumbnailBuilder, type ThumbnailComponentData } from "discord.js";
+import { Attachment, AttachmentBuilder, ThumbnailBuilder, ThumbnailSize, type ThumbnailComponentData } from "discord.js";
 
 export type ThumbnailData =
     | Partial<Omit<ThumbnailComponentData, "type">>
@@ -30,19 +30,23 @@ export type ThumbnailData =
  *   spoiler: true
  * });
  */
-export function createThumbnail(data: ThumbnailData, id?: number): ThumbnailBuilder {
+export function createThumbnail(data: ThumbnailData, size?: ThumbnailSize, id?: number): ThumbnailBuilder {
     if (typeof data === "string") {
-        return new ThumbnailBuilder({
-            id, media: { url: data }
-        });
+        return new ThumbnailBuilder({ media: { url: data }, size, id });
     }
+
     if (data instanceof AttachmentBuilder || data instanceof Attachment) {
         return new ThumbnailBuilder({
             media: { url: `attachment://${data.name}` },
             spoiler: data.spoiler,
-            id,
+            size,
+            id
         });
     }
-    data.id??=id;
-    return new ThumbnailBuilder(data);
+
+    return new ThumbnailBuilder({
+        ...data,
+        size: data.size ?? size,
+        id: data.id ?? id
+    });
 }

@@ -21,6 +21,8 @@ export async function build(){
         external: ["*"],
         format: "esm",
         splitting: false,
+        check: true,
+        dts: true
     });
 
     for(const { path } of result.outputs){
