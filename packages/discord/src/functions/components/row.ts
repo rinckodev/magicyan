@@ -1,4 +1,4 @@
-import { isDefined } from "#package";
+import { isDefined } from "@magicyan/core";
 import { type AnyComponentBuilder, ActionRowBuilder, ButtonBuilder } from "discord.js";
 
 export type NullableValues = | null | undefined | boolean;

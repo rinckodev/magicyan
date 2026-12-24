@@ -1,9 +1,9 @@
-import { ButtonBuilder, type ButtonComponentData, SectionBuilder, ThumbnailBuilder } from "discord.js";
+import { ButtonBuilder, type ButtonComponentData, OverflowMenuBuilder, SectionBuilder, ThumbnailBuilder } from "discord.js";
 import { createTextDisplay } from "./text.js";
 import { createThumbnail, type ThumbnailData } from "./thumbnail.js";
 
 export type SectionThumbnailAccessory = ThumbnailBuilder | ThumbnailData;
-export type SectionButtonAccessory = ButtonBuilder | Partial<ButtonComponentData>;
+export type SectionButtonAccessory = ButtonBuilder | Partial<ButtonComponentData> | OverflowMenuBuilder;
 
 export type SectionAccessory = SectionThumbnailAccessory | SectionButtonAccessory;
 
@@ -84,6 +84,9 @@ export function createSection(argA: SectionData | string, argB?: SectionAccessor
     const section = new SectionBuilder();
 
     function setAccessory(data: SectionAccessory) {
+        if (data instanceof OverflowMenuBuilder){
+            return section.setOverflowMenuAccessory(data);
+        }
         if (data instanceof ButtonBuilder) {
             return section.setButtonAccessory(data);
         }
