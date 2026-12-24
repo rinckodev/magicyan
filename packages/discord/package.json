@@ -1,6 +1,6 @@
 {
   "name": "@magicyan/discord",
-  "version": "1.9.0",
+  "version": "1.9.1",
   "description": "Utility functions for discord.js structures, for better readability and simplicity",
   "license": "MIT",
   "type": "module",
@@ -29,6 +29,7 @@
   "files": ["build"],
   "scripts": {
     "build": "bun run ./build.ts",
+    "postbuild": "tsc",
     "dev": "bun run ./playground/index.ts"
   },
   "peerDependencies": {

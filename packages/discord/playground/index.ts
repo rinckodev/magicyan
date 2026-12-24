@@ -48,7 +48,11 @@ client.on("interactionCreate", async interaction => {
             actionFac("group 02 - item 01"),
             actionFac("group 02 - item 02"),
             actionFac("group 02 - item 03"),
-            actionFac("group 02 - item 04"),
+            createMenuActionItem({
+                label: "Clique no link",
+                url: RouteBases.api,
+                style: MenuActionItemStyle.Link
+            })
         )
     )
 
