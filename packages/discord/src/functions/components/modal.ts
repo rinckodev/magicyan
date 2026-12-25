@@ -120,13 +120,13 @@ export function createModal(
     if (typeof data === "string"){
         return new ModalBuilder({
             customId: data,
-            title,
+            title: title ?? data,
             components: createModalFields(...components)
         });
     }
     return new ModalBuilder({
-        customId: data.title,
-        title: data.title,
+        customId: data.customId,
+        title: data.title??data.customId,
         components: createModalFields(...data.components??[])
     });
 }
